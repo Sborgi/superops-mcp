@@ -253,7 +253,7 @@ MIT License - see [LICENSE](LICENSE) for details
 
 ## 🙏 Credits
 
-**Built by [Saber Borgi](https://github.com/YOUR_GITHUB_USERNAME)**  
+**Built by [Saber Borgi](https://github.com/Sborgi)**  
 *Solution Engineer passionate about automation and AI integration*
 
 ---
