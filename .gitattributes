@@ -1,0 +1,16 @@
+# Handle line endings automatically for files detected as text
+# and leave binary files untouched.
+* text=auto
+
+# Ensure these files always use LF (standard for JS/TS/JSON/MD)
+*.js text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Deny checkout of potentially dangerous or useless files if they sneak in
+.env export-ignore
+dist/ export-ignore
+node_modules/ export-ignore

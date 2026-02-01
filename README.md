@@ -1,102 +1,68 @@
-# SuperOps MCP Server 🚀
+# SuperOps.ai MCP Server V2 🚀
 
-An open-source **Model Context Protocol (MCP)** server that bridges AI assistants like **Claude Desktop** with your **SuperOps.ai** MSP platform—enabling natural language queries for tickets, assets, clients, and more.
+> **The Official Unofficial Bridge between SuperOps.ai and your favorite AI.**
 
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
-![Status](https://img.shields.io/badge/Status-Stable-green)
+An open-source **Model Context Protocol (MCP)** server that empowers AI agents (like Claude, Gemini, ChatGPT) to interact directly with your **SuperOps.ai** MSP platform.
 
-## 🎯 Why This Exists
+Now featuring **Full Write Capabilities**—turn conversation into action.
 
-**The Problem:** Managing an MSP means juggling multiple tabs, drilling through UI layers, and manually correlating data across tickets, assets, and clients.
-
-**The Solution:** Ask Claude in plain English:
-- *"What's the status of the printer ticket?"*
-- *"List all Dell laptops for Acme Corp"*
-- *"Show me open tickets from today"*
-
-No clicking. No searching. Just answers.
+![License](https://img.shields.io/badge/License-MIT-blue.svg) ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue) ![Status](https://img.shields.io/badge/Status-Stable-green) ![Version](https://img.shields.io/badge/Version-2.0.0-blue)
 
 ---
 
-## ✨ Key Features
+## 🎯 Why This Matters
 
-- **🎫 Smart Ticket Management** - Instant ticket lookups with intelligent summarization
-- **🔍 Dynamic Schema Discovery** - Claude learns your SuperOps data structure on-the-fly via `inspect_schema`
-- **📊 Raw GraphQL Access** - Execute complex custom queries for advanced workflows
-- **🔒 Privacy-First** - Runs 100% locally—your API keys never leave your machine
-- **🧩 Extensible** - Query Assets, Requesters, Clients, Policies, and custom entities without code changes
+**The Problem:** Managing an MSP means context switching. You're constantly jumping between tickets, client documentation, and assets, manually correlating data.
 
----
+**The Solution:** An **Autonomous Agent** that works alongside you.
+- *Instead of clicking:* "Create a ticket for Acme."
+- *Just say:* "Onboard Acme Corp and create a high-priority ticket for their printer issue."
 
-## 📋 Prerequisites
-
-| Requirement | Version | Download |
-|------------|---------|----------|
-| Node.js | v18+ | [nodejs.org](https://nodejs.org/) |
-| Git | Latest | [git-scm.com](https://git-scm.com/) |
-| Claude Desktop | Latest | [claude.ai/download](https://claude.ai/download) |
+**No clicking. No searching. Just action.**
 
 ---
 
-## ⚙️ Installation
+## ✨ Key Features (V2)
 
-### 1. Clone & Install
+### 🛠️ Core Capabilities
+- **📝 Full Write Access:** Create and Update Tickets, Clients, Contacts, and Tasks.
+- **⏱️ Smart Time Tracking:** Log worklogs directly from chat (`add_ticket_worklog`).
+- **🏢 Instant Onboarding:** One-shot client creation (`create_client`) handling complex HQ site logic automatically.
+- **🎫 Ticket Management:** Reply, Add Notes, and Update Status without leaving your AI interface.
+
+### 🛡️ Enterprise Grade
+- **🔒 Privacy-First:** Runs 100% locally—your API keys never leave your machine.
+- **🧩 Extensible Architecture:** Modular design using Zod validation for robust type safety.
+- **🔍 Self-Healing:** Dynamic schema introspection (`fetch_schema`) allows the AI to adapt to API changes.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- **Node.js v18+** installed.
+- **Git** installed.
+- An MCP-compatible client (e.g., Claude Desktop, Gemini CLI).
+
+### 2. Installation
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/superops-mcp.git
+# Clone the repository
+git clone https://github.com/Sborgi/superops-mcp.git
 cd superops-mcp
+
+# Install dependencies
 npm install
-```
 
-### 2. Build the Server
-
-```bash
+# Build the server
 npm run build
 ```
 
-> **Note:** Re-run this after any code modifications.
+### 3. Configuration
 
-### 3. Gather Credentials
+Add the server to your MCP configuration file (e.g., `claude_desktop_config.json` or `gemini_config.json`).
 
-You'll need two values from your SuperOps account:
-
-**API Token:**
-1. Navigate to **Settings → API Token** (or click **Profile Icon → My Profile**)
-2. Click **Generate** and copy the token
-
-**Subdomain:**
-- Extract from your URL: `https://acme-msp.superops.ai/` → `acme-msp`
-- ⚠️ **Do not** include `.superops.ai`
-
----
-
-## 🔌 Claude Desktop Configuration
-
-### Locate Your Config File
-
-**Windows:**
-```
-%APPDATA%\Claude\claude_desktop_config.json
-```
-Press `Win+R`, paste path, hit Enter.
-
-**macOS:**
-```
-~/Library/Application Support/Claude/claude_desktop_config.json
-```
-Open via Finder or: `open ~/Library/Application\ Support/Claude/`
-
-**Linux:**
-```
-~/.config/Claude/claude_desktop_config.json
-```
-
-### Add Server Configuration
-
-Replace `YOUR_USERNAME`, `paste_your_token_here`, and `paste_your_subdomain_here` with your actual values:
-
-**Windows:**
+**Windows Example:**
 ```json
 {
   "mcpServers": {
@@ -104,166 +70,82 @@ Replace `YOUR_USERNAME`, `paste_your_token_here`, and `paste_your_subdomain_here
       "command": "node",
       "args": ["C:\\Users\\YOUR_USERNAME\\superops-mcp\\dist\\index.js"],
       "env": {
-        "SUPEROPS_API_KEY": "paste_your_token_here",
-        "SUPEROPS_SUBDOMAIN": "paste_your_subdomain_here"
+        "SUPEROPS_API_KEY": "YOUR_API_TOKEN",
+        "SUPEROPS_SUBDOMAIN": "your-subdomain"
       }
     }
   }
 }
 ```
-
-**macOS/Linux:**
-```json
-{
-  "mcpServers": {
-    "superops": {
-      "command": "node",
-      "args": ["/Users/YOUR_USERNAME/superops-mcp/dist/index.js"],
-      "env": {
-        "SUPEROPS_API_KEY": "paste_your_token_here",
-        "SUPEROPS_SUBDOMAIN": "paste_your_subdomain_here"
-      }
-    }
-  }
-}
-```
-
-> ⚠️ **Windows Users:** Use double backslashes (`\\`) in paths  
-> ⚠️ **Mac/Linux Users:** Use forward slashes (`/`)
-
-### Restart Claude
-
-1. Fully quit Claude (Right-click tray icon → Quit)
-2. Reopen the app
-3. Look for the **🔌 plug icon** to confirm connection
+> **Note:** Replace `C:\Users\YOUR_USERNAME` with your actual path. Use double backslashes `\\` on Windows.
 
 ---
 
 ## 💡 Usage Examples
 
-### Basic Ticket Queries
-```
-"List the last 5 tickets"
-"Who is the contact for the most recent ticket?"
-"Show me all open tickets from today"
-```
+### 🆕 Client Onboarding
+> "Create a new client 'Stark Industries' located in New York, and add 'Tony Stark' as the primary contact."
 
-### Dynamic Schema Discovery (The Secret Sauce ✨)
-Before querying a new entity type, have Claude inspect its structure:
+### 🎫 Ticket Workflow
+> "Summarize ticket #1024, then reply to the client saying we are investigating. Also, log 15 minutes of work for 'Initial Triage'."
 
-```
-"Inspect the schema for 'Asset' and show available fields"
-"Now list all Assets where manufacturer is 'Dell'"
-```
-
-This teaches Claude your SuperOps data model in real-time.
-
-### Advanced Operations
-```
-"Find tickets created today in 'Open' status"
-"List all clients with active contracts"
-"Show assets assigned to ticket #12345"
-```
-
-### Raw GraphQL (For Power Users)
-```
-"Execute a GraphQL query to get tickets with priority 'High'"
-```
+### 🔍 Deep Dive Analysis
+> "List all high-priority tickets created today and identify if any belong to VIP clients."
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Connection Issues (Red 🔌 Icon)
+### Common Issues
 
-**Problem:** Claude can't reach the server
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **401 Unauthorized** | Invalid API Key | Regenerate token in SuperOps Settings → API Token. |
+| **404 Domain Not Found** | Wrong Subdomain | Use just `acme`, not `acme.superops.ai`. |
+| **Field 'xyz' not found** | API Schema Change | Ask the AI to run `fetch_schema` to update its knowledge. |
+| **Variable '$input' invalid** | Missing Fields | Check server logs. V2 now logs specific validation errors. |
 
-**Solutions:**
-- Verify `npm run build` completed successfully
-- Check `dist/index.js` exists
-- Confirm config path points to `dist/index.js`
-- Windows: Verify double backslashes (`\\`)
-- Restart Claude completely (not just refresh)
+### Verification Script
+Want to test connectivity without the AI? Run the included integration test:
 
-### Authentication Errors
-
-**`401 Unauthorized`**
-- API Key is incorrect in `claude_desktop_config.json`
-- Token may have expired—regenerate in SuperOps
-
-**`404 Domain Not Found`**
-- Subdomain format is wrong
-- Should be `acme-msp`, NOT `https://acme-msp.superops.ai`
-
-### Schema/Field Errors
-
-**`Field 'xyz' not found`**
-
-SuperOps field names can be tricky. Use dynamic inspection:
+```bash
+# Windows (PowerShell)
+$env:SUPEROPS_API_KEY="your_key"
+$env:SUPEROPS_SUBDOMAIN="your_subdomain"
+npx tsx src/tests/integration.ts
 ```
-"Inspect the schema for 'Ticket' to see correct field names"
-```
-
-Then query using the exact names revealed.
 
 ---
 
-## 🏗️ Architecture
+## 📜 Changelog
 
-```
-Claude Desktop
-    ↓ (MCP Protocol)
-SuperOps MCP Server (Node.js)
-    ↓ (GraphQL)
-SuperOps.ai API
-```
+### v2.0.0 (The "Action" Release)
+- **New:** Full Write Capabilities (Tickets, Clients, Tasks, Worklogs).
+- **New:** Zod Input Validation for robust error handling.
+- **New:** Integration Test Suite.
+- **Improved:** Error logs now sanitize sensitive data.
+- **Changed:** Decoupled Pax8 integration (now a separate module).
 
-**Key Components:**
-- **Schema Inspector** - Introspects SuperOps GraphQL schema on-demand
-- **Query Builder** - Translates natural language into GraphQL
-- **Response Formatter** - Structures API responses for Claude
+### v1.0.0
+- Initial release (Read-Only).
 
 ---
 
 ## 🤝 Contributing
-
-Contributions welcome! Here's how:
-
-1. **Fork** this repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push: `git push origin feature/amazing-feature`
-5. Open a **Pull Request**
-
-### Development Setup
-
-```bash
-npm install
-npm run build  # Compile TypeScript
-npm run watch  # Auto-rebuild on changes
-```
+Contributions are welcome! Please open an issue or submit a PR.
+1. Fork repo.
+2. Create branch (`git checkout -b feature/cool-thing`).
+3. Commit & Push.
+4. Open PR.
 
 ---
 
 ## 📄 License
-
-MIT License - see [LICENSE](LICENSE) for details
-
----
-
-## 🙏 Credits
-
-**Built by [Saber Borgi](https://github.com/Sborgi)**  
-*Solution Engineer passionate about automation and AI integration*
+MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-## 🔗 Resources
-
-- [SuperOps.ai Documentation](https://docs.superops.ai/)
-- [Model Context Protocol Spec](https://modelcontextprotocol.io/)
-- [Claude Desktop](https://claude.ai/download)
-
----
+**Built with ❤️ by [Saber Borgi](https://github.com/Sborgi)**  
+*Solution Engineer & AI Automation Enthusiast*
 
 **⭐ Found this useful? Star the repo to help others discover it!**
